@@ -1,0 +1,52 @@
+{
+  "id": "/pmba/",
+  "name": "PMBA — Do Rio ao Mar",
+  "short_name": "Do Rio ao Mar",
+  "description": "Acompanhe Trícia em uma expedição pela foz do Rio Doce. Pilote o drone e registre a biodiversidade no Espírito Santo.",
+  "lang": "pt-BR",
+  "start_url": "/pmba/",
+  "scope": "/pmba/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#09283d",
+  "theme_color": "#09283d",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/pmba/icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pmba/icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pmba/icons/app-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pmba/icons/mask-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/pmba/icons/mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

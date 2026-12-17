@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <title>Do Rio ao Mar</title>
+  <defs>
+    <linearGradient id="noite" x2=".28" y2="1"><stop stop-color="#09283D"/><stop offset="1" stop-color="#0B4C55"/></linearGradient>
+    <linearGradient id="agua" x2="0" y2="1"><stop stop-color="#BCF7DF"/><stop offset="1" stop-color="#46D2C6"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#noite)"/>
+  <g id="cena">
+    <g id="drone" fill="#FCFBEA">
+      <rect x="85" y="130" width="132" height="21" rx="10.5"/>
+      <rect x="295" y="130" width="132" height="21" rx="10.5"/>
+      <path d="M138 161H164V174L211 185L224 170Q228 165 236 165H276Q284 165 288 170L301 185L348 174V161H374V180Q374 193 362 197L308 211L287 229H225L204 211L150 197Q138 193 138 180Z"/>
+      <circle cx="256" cy="212" r="34" fill="#092C3D"/>
+      <circle cx="256" cy="212" r="22" fill="#FFC468"/>
+    </g>
+    <path id="rio" d="M110 270Q166 242 224 258C317 285 345 247 402 250Q376 269 309 283C251 298 253 303 285 306C352 313 384 329 389 352Q350 338 318 354C270 376 233 373 196 351Q161 331 118 351C164 301 239 306 240 288Q241 275 209 274Q159 265 110 281Z" fill="url(#agua)"/>
+    <path id="mar" d="M103 391Q153 358 203 385T305 385T409 391" fill="none" stroke="#66DED0" stroke-width="21" stroke-linecap="round"/>
+  </g>
+</svg>

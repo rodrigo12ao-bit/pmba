@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09283d">
+  <meta name="pmba-build" content="38868dbc5d58e486">
+  <meta name="description" content="Voe pela foz do Rio Doce, registre a fauna e descubra como a biodiversidade é monitorada no Espírito Santo.">
+  <meta name="apple-mobile-web-app-title" content="Do Rio ao Mar">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/pmba/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/pmba/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/pmba/icons/favicon-16.png">
+  <link rel="apple-touch-icon" href="/pmba/icons/apple-180.png">
+  <title>PMBA — Do Rio ao Mar</title>
+  <script type="module" crossorigin src="/pmba/assets/index-Ceu8BO4T.js"></script>
+  <link rel="stylesheet" crossorigin href="/pmba/assets/index-Diq5v5al.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Paisagem tridimensional da foz do Rio Doce"></canvas>
+<main>
+  <section id="home" hidden class="screen">
+    <header>
+      <div class="brand"><img src="/pmba/icons/app-192.png" alt="">PMBA</div>
+      <nav>
+        <button id="historyMenu" class="bare" data-icon="book">História e fontes</button>
+        <button id="moviesMenu" class="bare" data-icon="play">Filmes</button>
+        <button id="about" class="circle" title="Conheça o PMBA" aria-label="Conheça o PMBA" data-icon="info"></button>
+        <button id="how" class="bare" data-icon="help">Como jogar</button>
+        <button id="settings" class="circle" aria-label="Configurações" title="Configurações" data-icon="settings"></button>
+        <button class="circle full" aria-label="Tela cheia" title="Tela cheia" data-icon="full"></button>
+      </nav>
+    </header>
+    <div class="hero">
+      <div class="eyebrow"><i></i>Explore. Observe. Registre. Preserve.</div>
+      <h1>Do Rio <em>ao Mar</em></h1>
+      <p>Uma expedição científica pela biodiversidade.</p>
+      <div class="launch">
+        <button id="continueGame" class="primary" data-icon="play" hidden>Continuar</button>
+        <button id="start" class="primary" data-end="arrow">Nova jornada</button>
+      </div>
+      <div class="choice">
+        <button id="quick" data-icon="photo">Voo na foz</button>
+        <button id="training" data-icon="drone">Voo de treinamento</button>
+      </div>
+      <button id="catalog" data-icon="book">Catálogo de biodiversidade <span id="discovered">0 / 3</span></button>
+      <div class="app-actions"><button id="appMenu" data-icon="settings">Aplicativo</button><button id="installApp" data-icon="download" hidden>Instalar aplicativo</button></div>
+    </div>
+    <div id="saveStatus" hidden role="status"></div>
+    <footer><span>Protótipo educativo demonstrativo inspirado no PMBA.</span><span data-icon="pin">Foz do Rio Doce · Regência, ES</span></footer>
+  </section>
+
+  <section id="hud" hidden aria-label="Painel de pilotagem">
+    <div id="power" class="glass">
+      <div class="meter"><small>Drone</small><span data-icon="battery"></span><span><span id="energy">70</span>%</span>
+        <div><i id="level"></i></div></div>
+      <div class="items"><span id="counterIcon"></span><span><span id="count">0</span>/<span id="total">4</span></span> <small id="counterLabel">registros</small></div>
+    </div>
+    <div class="instructions glass">
+      <strong id="objective" aria-live="polite"></strong>
+      <div id="guide">
+        <span id="bearingBox"><span id="direction" data-icon="vector"></span><span id="turn"></span><span id="bearing">0</span>°</span>
+        <span id="rangeBox"><span id="range">0</span> m</span>
+        <span id="vertical"><span id="altVerb"></span> <span id="delta">0</span><span class="unit"> m</span></span>
+      </div>
+    </div>
+    <nav class="hud-nav">
+      <button id="help" class="circle" title="Ajuda" aria-label="Ajuda" data-icon="help"></button>
+      <button id="switch" class="circle" title="Alternar câmera (V)" aria-label="Alternar câmera" data-icon="switch"></button>
+      <button id="pause" class="circle" title="Pausar (Esc)" aria-label="Pausar" data-icon="pause"></button>
+    </nav>
+    <div id="marker" hidden><span></span></div>
+    <div id="focus" hidden><i></i><i></i><i></i><i></i></div>
+    <div id="alerts">
+      <div id="braking" hidden role="status"></div>
+      <div id="low" hidden data-icon="warning"></div>
+      <div id="toast" hidden role="status"></div>
+    </div>
+    <div id="left" class="stick" aria-label="Alavanca de altura e giro"></div>
+    <div id="right" class="stick" aria-label="Alavanca de deslocamento"></div>
+    <div class="instrument">
+      <div class="lenses"><button id="tilt" title="Inclinar câmera (T)" hidden></button>
+      <button id="photo" data-icon="photo">Fotografar<kbd>C</kbd></button><button id="land" hidden class="primary" data-icon="height">Pousar</button></div>
+      <div class="telemetry glass">
+        <span data-icon="height" title="Altura sobre o terreno"><span id="height"></span> m</span><b></b>
+        <span data-icon="speed" title="Velocidade horizontal"><span id="speed"></span> km/h</span><b></b>
+        <span title="Velocidade vertical"><span id="verticalSign" aria-hidden="true">↕</span><span id="verticalSpeed"></span> m/s</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="fieldHud" hidden class="screen">
+    <div id="look" hidden aria-label="Arraste para girar a câmera"></div>
+    <div id="cinema" hidden>
+      <div class="locationCard"><div class="eyebrow"><i></i>Regência — Espírito Santo · Representação artística</div>
+      <h2>PMBA — Do Rio ao Mar</h2><p>O Rio Doce liga paisagens e comunidades. Nesta expedição fictícia inspirada no PMBA, Trícia e sua equipe vão fotografar a biodiversidade da foz.</p></div>
+
+      <article id="filmCard" hidden><div class="eyebrow">Prólogo · Rota programada</div><h2>Chegue à Base A</h2>
+        <p>Leve o equipamento, passe pelos pontos e estacione. Desvie dos galhos e acelere na rampa. As moedas são opcionais.</p>
+        <strong id="firstTime"></strong><p id="firstKeys"></p></article>
+    </div>
+    <div id="chapterBox" class="glass"><span id="chapterLabel"></span><strong id="modeLabel"></strong>
+      <div class="progressBars"><i></i><i></i><i></i><i></i><i></i></div>
+      <small id="loadStatus" hidden></small><div id="checkpoint" hidden role="status"></div></div>
+    <div class="glass" id="current">
+      <strong id="nextTask" aria-live="polite"></strong>
+      <div class="statusLine"><span id="where"></span><span id="footBearing"><i id="directionFoot" data-icon="vector"></i><span id="heading"></span>°</span><span><b id="distance"></b> m</span></div>
+    </div>
+    <button id="journeyPause" class="circle" title="Pausar" aria-label="Pausar" data-icon="pause"></button>
+    <div id="groundGoal" hidden data-icon="pin"></div>
+    <div id="dash"><div id="roadDial" class="glass"><span data-icon="speed"></span><b id="roadKmh"></b> km/h<span id="roadLimit" hidden>Curva · <span id="limit"></span> km/h</span></div>
+      <div id="roadInfo" hidden><span id="roadSpeed"></span><span id="roadProgress"></span><span id="offset"></span><span id="obstacleRange"></span><span id="sideTarget"></span></div>
+    </div>
+    <div id="moveButtons">
+      <div class="roadLeft"><button id="rideLeft" aria-label="Esquerda" data-icon="arrow"></button><button id="rideRight" aria-label="Direita" data-icon="arrow"></button></div>
+      <div class="roadRight"><button id="stop">Freio</button><button id="slow" aria-label="Reduzir ou dar ré" data-icon="arrow"></button><button id="gas" aria-label="Acelerar" data-icon="arrow"></button></div>
+    </div>
+    <div id="walkButtons"><div id="walkStick" aria-label="Movimentar"><i id="walkKnob"></i></div><button id="run">Correr</button></div>
+    <button id="interact"></button>
+    <p id="controlHint"></p>
+  </section>
+  <button id="missions" class="glass" hidden data-icon="book">Missões <kbd id="journalKey">M</kbd></button>
+  <div id="speech" hidden role="status"><strong id="speaker"></strong><span id="caption"></span></div>
+  <section id="arcade" hidden>
+    <div id="paceBar"><span id="sector"></span><b id="clock"></b><span class="gold"><i></i><span id="balance">0</span></span><span id="series"></span><span id="armor" title="Integridade do veículo"></span></div>
+    <div id="navigator"><canvas id="gps" width="340" height="278" aria-label="GPS com norte fixo"></canvas><div id="mapNote"></div></div>
+    <div id="edge" hidden></div>
+    <div id="effect" hidden></div>
+    <div id="threat" role="status" hidden></div>
+    <button id="recover" class="primary" hidden>Recolocar na pista</button>
+    <div id="airTools" hidden>
+      <button id="precision">Precisão</button>
+      <div id="optics" hidden><button id="zoomLens">1×</button><button id="panLens">Girar</button></div>
+    </div>
+    <aside id="lesson" hidden>
+      <button id="skipLesson">Pular aula</button>
+      <div id="identify" hidden><button id="lessonBase">⌂ Base</button><button id="lessonGoal">◇ Objetivo</button></div>
+    </aside>
+  </section>
+  <section id="journal" class="screen shade" hidden>
+    <article id="journalPage" class="wide">
+      <div class="row"><div class="eyebrow"><i></i>Diário de expedição</div><button id="closeJournal">Voltar ao jogo</button></div>
+      <div id="journalBody"></div>
+    </article>
+  </section>
+  <section id="overlay" class="screen shade" hidden>
+    <article class="panel">
+      <div class="eyebrow"><i></i><span id="sectionName"></span></div>
+      <h2 id="panelTitle"></h2>
+      <p id="panelText"></p>
+      <div id="explain" hidden></div>
+      <div class="select-row" id="selector">
+        <label for="mode">Pilotagem</label>
+        <select id="mode"><option value="keyboard">Teclado e mouse</option><option value="touch">Toque</option><option value="gamepad">Gamepad</option></select>
+      </div>
+      <div id="padNotice" class="notice" role="status" hidden></div>
+      <div id="journeyBrief" hidden></div>
+      <div id="controls">
+        <div class="halves">
+          <div><div class="mini left"></div><strong>Alavanca esquerda</strong>
+          <span>↑ Subir · ↓ Descer</span><span>← Girar à esquerda</span><span>→ Girar à direita</span></div>
+          <div><div class="mini right"></div><strong>Alavanca direita</strong>
+          <span>↑ Avançar · ↓ Recuar</span><span>← Ir para a esquerda</span><span>→ Ir para a direita</span></div>
+        </div>
+        <p id="shortcuts"></p>
+        <p class="guideText" id="guideText">Suba 6 m. Segure para acelerar e solte para frear. Passe pelos três pontos e colete ao menos três recargas. Na zona de foto, paire por 2 s e enquadre o convento com a câmera embarcada.</p>
+      </div>
+      <div id="sliders" hidden>
+        <label>Sensibilidade <output id="sensitivityText"></output><input id="sensitivity" type="range" min="50" max="100" value="100" step="5"></label>
+        <div class="select-row"><label for="quality">Qualidade gráfica <output id="qualityText"></output></label><select id="quality"><option value="auto">Automática</option><option value="low">Econômica</option><option value="medium">Equilibrada</option><option value="high">Alta</option></select></div>
+        <label>Zona neutra <output id="deadZoneText"></output><input id="deadZone" type="range" min="0" max="25" value="8" step="1"></label>
+        <label>Volume <output id="volumeText"></output><input id="volume" type="range" min="0" max="100" value="25" step="5"></label>
+        <div class="select-row"><label for="cinematic">Câmera cinematográfica</label><select id="cinematic"><option>Alta</option><option>Normal</option><option>Reduzida</option></select></div>
+        <button id="appSettings">Aplicativo e atualizações</button>
+        <div class="checks"><label><input id="shake" type="checkbox" checked> Tremor leve</label><label><input id="orbit" type="checkbox" checked> Órbitas automáticas</label></div>
+      </div>
+      <div class="actions">
+        <button id="begin" class="primary" data-end="arrow"><span id="launchLabel">Começar</span></button>
+        <button id="resume" class="primary" data-icon="play">Retomar</button>
+        <button id="retry" class="primary" data-icon="retry">Tentar novamente</button>
+        <button id="guideButton" data-icon="help">Ajuda</button>
+        <button id="repeatLesson">Aula de drone</button><button id="replayIntro">Rever abertura</button>
+        <button id="options" data-icon="settings">Ajustes</button>
+        <button class="full" data-icon="full">Tela cheia</button>
+        <button id="menuReturn" data-icon="home">Início</button>
+        <button id="back">Voltar</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="result" hidden class="screen shade">
+    <article>
+      <div class="shot"><img id="picture" alt="Sua fotografia do Convento da Penha"><a class="primary" id="download" data-icon="download" download="Convento-da-Penha.png">Baixar fotografia</a></div>
+      <div class="story">
+        <div class="eyebrow" data-icon="check">Treinamento concluído</div>
+        <h2 class="destination"></h2>
+        <div class="city" data-icon="pin"></div>
+        <p id="storyText"></p>
+        <div id="sources">Fontes</div>
+        <div class="actions"><button class="primary" id="expedition">Iniciar expedição científica</button><button id="replay" data-icon="retry">Repetir treinamento</button><button id="return">Voltar ao início</button></div>
+      </div>
+    </article>
+  </section>
+  <section id="record" class="screen shade" hidden></section>
+  <section id="report" class="screen shade" hidden></section>
+  <section id="library" class="screen shade" hidden></section>
+  <section id="zoom" class="screen shade" hidden></section>
+  <section id="portrait" hidden class="screen message"><span data-icon="rotate"></span><h2>Gire o aparelho</h2><p>Use a tela na horizontal para explorar a paisagem e pilotar com as duas mãos.</p></section>
+  <section id="loading" class="screen message" role="status"><img src="/pmba/icons/app-192.png" alt=""><strong>PMBA <em>Do Rio ao Mar</em></strong><span class="tide"></span><p>Preparando a paisagem…</p></section>
+  <section id="error" class="screen message" hidden><h2>Voo interrompido</h2><p id="errorText"></p><button id="reload" class="primary">Recarregar o jogo</button></section>
+</main>
+  <section id="movie" hidden aria-label="Filme da expedição">
+    <div id="veil"></div>
+    <div id="filmIndex"><span id="epoch"></span><span id="reelNumber"></span></div>
+    <div id="filmLead"><span id="dateCard"></span><h2 id="placeCard"></h2><p id="filmNote"></p></div>
+    <div id="riverChart" hidden>
+      <svg viewBox="0 0 920 310" role="img" aria-label="Mapa esquemático do caminho dos rejeitos de Mariana à foz do Rio Doce">
+        <path fill="#113f41" d="M0 0H780Q795 48 786 97L817 173 761 205 724 310H0Z"/>
+        <path stroke="#b0c7af" opacity=".65" fill="none" stroke-dasharray="6 6" d="M611 0L590 64 612 135 583 201 592 310"/>
+        <text class="state" x="130" y="50">MINAS GERAIS</text><text class="state" x="626" y="50">ESPÍRITO SANTO</text>
+        <text x="34" y="174">Mariana</text><text x="140" y="260">Gualaxo do Norte</text><text x="279" y="112">Rio do Carmo</text>
+        <text x="445" y="186">Rio Doce</text><text x="661" y="242">Regência</text>
+        <text class="ocean" transform="translate(870 265) rotate(-90)">Atlântico</text>
+        <path id="riverLine" d="M79 201 Q117 238 184 208 T301 159 C361 153 380 98 418 126 S490 155 529 119 S602 125 665 141 S763 191 815 173" fill="none" stroke="#80cfc9" stroke-width="9"/>
+        <use id="rustLine" href="#riverLine" style="stroke:#f3aa68"/>
+        <circle cx="79" cy="201" r="9" fill="white"/><circle cx="815" cy="173" r="9" fill="white"/>
+        <circle id="passage" r="10" fill="#ffc17a" stroke="#fff" stroke-width="3"/>
+      </svg>
+      <span>Mapa esquemático · sem escala</span>
+    </div>
+    <div id="routeCard" hidden><small id="routeName"></small><svg viewBox="0 0 340 120"><path stroke="#89d8ce" stroke-width="4" fill="none" d="M18 92Q65 15 125 61T237 57L307 22" stroke-dasharray="9 6"/><circle cx="18" cy="92" r="8" fill="white"/><path fill="#ffcd68" d="M305 7L321 22 305 37 289 22Z"/><circle id="routeDot" r="6" fill="#ffcf74"/></svg><strong id="routeEnd"></strong></div>
+    <figure id="frameMat" hidden><img id="realFrame" alt="Fotografia confirmada na expedição"><figcaption id="frameText"></figcaption></figure>
+    <div id="subtitles" aria-live="off"><span id="actor"></span><span id="dialogue"></span></div>
+    <div id="filmDock"><div id="filmProgress"></div><div class="filmBar">
+      <button id="filmPause" title="Pausar ou retomar · Espaço">Pausar</button><time id="filmTime"></time>
+      <button id="audioNotice" hidden>Ativar som</button>
+      <button id="filmCC" title="Legendas">CC</button><button id="filmSize" title="Tamanho das legendas">A+</button>
+      <button id="filmOptions" aria-expanded="false">Ajustes</button>
+      <button id="skip" title="Pular · Enter">Pular filme</button>
+    </div></div>
+    <div id="filmMix" hidden>
+      <label>Voz<input type="range" min="0" max="100" value="92" id="voiceVolume"></label>
+      <label>Música<input type="range" min="0" max="100" value="48" id="musicVolume"></label>
+      <label>Efeitos<input type="range" min="0" max="100" value="42" id="filmEffects"></label>
+      <label><input id="calm" type="checkbox"> Movimento reduzido</label>
+      <button id="mixBack">Voltar ao filme</button>
+    </div>
+  </section>
+<dialog id="appPanel" aria-labelledby="appTitle">
+  <div class="app-heading">
+    <img src="/pmba/icons/app-192.png" alt="" width="58" height="58">
+    <div><h2 id="appTitle">Do Rio ao Mar</h2><small id="appBuild"></small></div>
+    <button id="closeAppPanel" aria-label="Fechar painel do aplicativo">×</button>
+  </div>
+  <div class="app-scroll">
+    <div id="installArea">
+      <h3>Instalar aplicativo</h3>
+      <p id="installHint"></p>
+      <button hidden class="primary" id="installNow">Instalar aplicativo</button>
+    </div>
+    <div id="offlineArea">
+      <h3>Jogar sem internet</h3>
+      <p id="appStatus" role="status">Verificando os arquivos deste aparelho…</p>
+      <div class="app-row"><button id="prepareOffline" class="primary">Preparar para jogar sem internet</button>
+        <button id="removeOffline" hidden>Remover download</button>
+        <button id="checkUpdate">Verificar atualizações</button></div>
+      <p class="muted">A atualização entra no menu inicial, depois de salvar e fechar a partida em todas as janelas. Links para documentos externos precisam de internet.</p>
+    </div>
+    <div>
+      <h3>Levar a jornada para outro aparelho</h3>
+      <p>O progresso fica neste navegador ou aplicativo. Exporte uma cópia com suas fotos e importe o arquivo .pmba no outro aparelho. Guarde uma cópia antes de limpar os dados ou mudar de endereço.</p>
+      <div class="app-row">
+        <button id="exportGame" data-icon="download">Exportar progresso</button>
+        <button id="importGame">Importar progresso</button>
+        <button hidden id="restoreGame">Restaurar cópia anterior</button>
+      </div>
+      <input type="file" id="backupFile" accept=".pmba" hidden>
+      <p id="transferNotice" role="status"></p>
+    </div>
+  </div>
+</dialog>
+<button id="soundUnlock" hidden>Ativar som</button>
+<div id="newVersion" hidden role="status"></div>
+</body>
+</html>
+
