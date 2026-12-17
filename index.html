@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#09283d">
-  <meta name="pmba-build" content="38868dbc5d58e486">
+  <meta name="pmba-build" content="9a3ed3225fa78efa">
   <meta name="description" content="Voe pela foz do Rio Doce, registre a fauna e descubra como a biodiversidade é monitorada no Espírito Santo.">
   <meta name="apple-mobile-web-app-title" content="Do Rio ao Mar">
   <meta name="mobile-web-app-capable" content="yes">
@@ -12,8 +12,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/pmba/icons/favicon-16.png">
   <link rel="apple-touch-icon" href="/pmba/icons/apple-180.png">
   <title>PMBA — Do Rio ao Mar</title>
-  <script type="module" crossorigin src="/pmba/assets/index-Ceu8BO4T.js"></script>
-  <link rel="stylesheet" crossorigin href="/pmba/assets/index-Diq5v5al.css">
+  <script type="module" crossorigin src="/pmba/assets/index-Cwfd0AMK.js"></script>
+  <link rel="stylesheet" crossorigin href="/pmba/assets/index-Dq1obnAp.css">
 </head>
 <body>
 <canvas id="scene" aria-label="Paisagem tridimensional da foz do Rio Doce"></canvas>
@@ -165,10 +165,20 @@
         <p class="guideText" id="guideText">Suba 6 m. Segure para acelerar e solte para frear. Passe pelos três pontos e colete ao menos três recargas. Na zona de foto, paire por 2 s e enquadre o convento com a câmera embarcada.</p>
       </div>
       <div id="sliders" hidden>
+        <section class="sample-mix" aria-label="Áudio">
+          <div class="sample-controls">
+            <label>Voz <output id="voiceLevelText"></output><input id="voiceLevel" type="range" min="0" max="100" value="92"></label>
+            <label>Música <output id="musicLevelText"></output><input id="musicLevel" type="range" min="0" max="100" value="48"></label>
+            <label>Efeitos da partida <output id="volumeText"></output><input id="volume" type="range" min="0" max="100" value="25" step="5"></label>
+            <label>Efeitos dos filmes <output id="sceneLevelText"></output><input id="sceneLevel" type="range" min="0" max="100" value="42"></label>
+          </div>
+          <button id="voiceSample" aria-pressed="false">Ouvir exemplo da voz</button>
+          <p hidden id="sampleCaption" role="status"></p>
+        </section>
         <label>Sensibilidade <output id="sensitivityText"></output><input id="sensitivity" type="range" min="50" max="100" value="100" step="5"></label>
         <div class="select-row"><label for="quality">Qualidade gráfica <output id="qualityText"></output></label><select id="quality"><option value="auto">Automática</option><option value="low">Econômica</option><option value="medium">Equilibrada</option><option value="high">Alta</option></select></div>
         <label>Zona neutra <output id="deadZoneText"></output><input id="deadZone" type="range" min="0" max="25" value="8" step="1"></label>
-        <label>Volume <output id="volumeText"></output><input id="volume" type="range" min="0" max="100" value="25" step="5"></label>
+
         <div class="select-row"><label for="cinematic">Câmera cinematográfica</label><select id="cinematic"><option>Alta</option><option>Normal</option><option>Reduzida</option></select></div>
         <button id="appSettings">Aplicativo e atualizações</button>
         <div class="checks"><label><input id="shake" type="checkbox" checked> Tremor leve</label><label><input id="orbit" type="checkbox" checked> Órbitas automáticas</label></div>
